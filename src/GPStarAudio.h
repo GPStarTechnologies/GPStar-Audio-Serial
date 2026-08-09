@@ -44,6 +44,8 @@
 #define GPCMD_TRACK_QUEUE_CLEAR   25
 #define GPCMD_TRACK_CONTROL_QUEUE 26
 #define GPCMD_TRACK_CONTROL_CACHE 27
+#define GPCMD_SD_TEST_START       28
+#define GPCMD_SD_TEST_STOP        29
 
 // ---- GPRCV ----
 #define GPTRACK_PLAY_SOLO         0
@@ -64,9 +66,11 @@
 #define GPRCV_TRACK_REPORT        132
 #define GPRCV_TRACK_REPORT_EX     133
 #define GPRCV_GPSTAR_HELLO        134
+#define GPRCV_SD_TEST_PROGRESS    135
+#define GPRCV_SD_RESULTS          136
 
 // ---- Misc ----
-#define GP_MSG_MAXLEN             32
+#define GP_MSG_MAXLEN             64
 #define GP_NUM_CHANNELS           14
 #define GP_VS_LEN                 21
 #define GPSTAR_HELLO_LEN          9
@@ -157,6 +161,22 @@ public:
   bool wasSysInfoRcvd(void);
   bool gpstarAudioHello(void);
 
+  // Micro SD Card Testing.
+  void gpstarSDCardTestStart(void);
+  void gpstarSDCardTestStop(void);
+  void resetSDTestResults(void);
+  uint8_t getSDTestProgress(void);
+  uint32_t getSDTestBlockReadCount(void);
+  uint32_t getSDTestMinReadTimeUs(void);
+  uint32_t getSDTestMaxReadTimeUs(void);
+  uint32_t getSDTestUnder1ms(void);
+  uint32_t getSDTestFrom1To2ms(void);
+  uint32_t getSDTestFrom2To3ms(void);
+  uint32_t getSDTestFrom3To5ms(void);
+  uint32_t getSDTestOver5ms(void);
+  uint32_t getSDTestReadErrors(void);
+  uint32_t getUint32(uint8_t *buffer, uint8_t index);
+
 private:
   void gpBuildCommand(const CommandData& cmd);
   Stream* GPStarSerial;
@@ -170,6 +190,18 @@ private:
   uint16_t gpTrackCount = 0;
   uint16_t gpVersion = 0;
   uint16_t currentTrack;
+
+  // Micro SD card testing results.
+  uint8_t sdTestProgress = 0;
+  uint32_t blockReadCount = 0;
+  uint32_t minReadTimeUs = 0xFFFFFFFFUL;
+  uint32_t maxReadTimeUs = 0;
+  uint32_t under1ms = 0;
+  uint32_t from1To2ms = 0;
+  uint32_t from2To3ms = 0;
+  uint32_t from3To5ms = 0;
+  uint32_t over5ms = 0;
+  uint32_t readErrors = 0;
 
   bool gpReceivedVersion;
   bool sysInfoRcvd;

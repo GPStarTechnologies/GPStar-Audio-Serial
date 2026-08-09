@@ -170,7 +170,27 @@ void gpstarAudio::handleMessage() {
 
           gpInfoReceived = true;
         break;
+
+        case GPRCV_SD_TEST_PROGRESS:
+            sdTestProgress = gpRec[1];
+        break;
+
+        case GPRCV_SD_RESULTS:         
+          blockReadCount = getUint32(gpRec, 1);
+          minReadTimeUs = getUint32(gpRec, 5);
+          maxReadTimeUs = getUint32(gpRec, 9);
+          under1ms = getUint32(gpRec, 13);
+          from1To2ms = getUint32(gpRec, 17);
+          from2To3ms = getUint32(gpRec, 21);
+          from3To5ms = getUint32(gpRec, 25);
+          over5ms = getUint32(gpRec, 29);
+          readErrors = getUint32(gpRec, 33);
+        break;
     }
+}
+
+uint32_t gpstarAudio::getUint32(uint8_t *buffer, uint8_t index) {
+  return (uint32_t)buffer[index] | ((uint32_t)buffer[index + 1] << 8) | ((uint32_t)buffer[index + 2] << 16) | ((uint32_t)buffer[index + 3] << 24);
 }
 
 bool gpstarAudio::currentTrackStatus(uint16_t trk) {
@@ -475,6 +495,59 @@ uint16_t gpstarAudio::getNumTracks(void) {
   return gpTrackCount;
 }
 
+void gpstarAudio::resetSDTestResults(void) {
+  sdTestProgress = 0;
+  blockReadCount = 0;
+  minReadTimeUs = 0xFFFFFFFFUL;
+  maxReadTimeUs = 0;
+  under1ms = 0;
+  from1To2ms = 0;
+  from2To3ms = 0;
+  from3To5ms = 0;
+  over5ms = 0;
+  readErrors = 0;
+}
+
+uint8_t gpstarAudio::getSDTestProgress(void) {
+  return sdTestProgress;
+}
+
+uint32_t gpstarAudio::getSDTestBlockReadCount(void) {
+  return blockReadCount;
+}
+
+uint32_t gpstarAudio::getSDTestMinReadTimeUs(void) {
+  return minReadTimeUs;
+}
+
+uint32_t gpstarAudio::getSDTestMaxReadTimeUs(void) {
+  return maxReadTimeUs;
+}
+
+uint32_t gpstarAudio::getSDTestUnder1ms(void) {
+  return under1ms;
+}
+
+uint32_t gpstarAudio::getSDTestFrom1To2ms(void) {
+  return from1To2ms;
+}
+
+uint32_t gpstarAudio::getSDTestFrom2To3ms(void) {
+  return from2To3ms;
+}
+
+uint32_t gpstarAudio::getSDTestFrom3To5ms(void) {
+  return from3To5ms;
+}
+
+uint32_t gpstarAudio::getSDTestOver5ms(void) {
+  return over5ms;
+}
+
+uint32_t gpstarAudio::getSDTestReadErrors(void) {
+  return readErrors;
+}
+
 void gpstarAudio::trackPlaySolo(uint16_t trk) {
   CommandData cmd {};
   cmd.buf = 8;
@@ -757,6 +830,24 @@ void gpstarAudio::gpstarTrackForce(bool enable) {
   CommandData cmd {};
   cmd.buf = 5;
   cmd.code = enable ? GPCMD_TRACK_FORCE_ON : GPCMD_TRACK_FORCE_OFF;
+
+  gpBuildCommand(cmd);
+}
+
+void gpstarAudio::gpstarSDCardTestStart(void) {
+  resetSDTestResults(); // Reset the existing test results and progress counter.
+
+  CommandData cmd {};
+  cmd.buf = 5;
+  cmd.code = GPCMD_SD_TEST_START;
+
+  gpBuildCommand(cmd);
+}
+
+void gpstarAudio::gpstarSDCardTestStop(void) {
+  CommandData cmd {};
+  cmd.buf = 5;
+  cmd.code = GPCMD_SD_TEST_STOP;
 
   gpBuildCommand(cmd);
 }

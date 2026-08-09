@@ -97,7 +97,38 @@ Example code to demonstrate some of the GPStar Audio's features can be found in 
 
 **GPStarAudio.setTriggerBank(uint8_t bank)** - Provided for backwards compatibility with existing polyphonic audio boards, but has no effect on GPStar Audio (which does not support creation of audio banks).
 
-### Legacy Commands (deprecated)
+## SD Card Testing
+Polyphonic audio playback puts high demands on micro SD cards. GPStar Audio has a built in SD card test which performs 1 million data reads on the sd card to test the performance. Generally maximum read times of 5ms or less is what you will want to expect from your SD card. Read times higher than this can expect audio glitching and other performance issues. When the test finishes, GPStar Audio will automatically send the test results back over the serial port. **(Refer to our example code on how to use).**
+
+**Please note that this this test can take upwards of 30 minutes to perform.**
+
+**GPStarAudio.gpstarSDCardTestStart()** - This starts the SD card test. While the test is performing, GPStar Audio will not be able to play back any audio and it will ignore all other serial commands except for gpstarSDCardTestStop(). The indicator LED will begin to blink rapidly while the test is underway. When the test is finished, GPStar Audio will send the test resuls back automatically.
+
+**GPStarAudio.gpstarSDCardTestStop()** - This will stop the SD card test early. Early test results will automatically be sent back over the serial port.
+
+**GPStarAudio.getSDTestProgress()** - Returns a `uint8_t` of the current test progress completion percentage.
+
+**GPStarAudio.getSDTestBlockReadCount()** - Returns a `uint32_t` of the completed test block read count.
+
+**GPStarAudio.getSDTestMinReadTimeUs()** - Returns a `uint32_t` of the completed test fastest block read in microseconds.
+
+**GPStarAudio.getSDTestMaxReadTimeUs()** - Returns a `uint32_t` of the completed test slow block read in microseconds.
+
+**GPStarAudio.getSDTestUnder1ms()** - Returns a `uint32_t` of the completed test of how many block reads less than 1 milliseconds.
+
+**GPStarAudio.getSDTestFrom1To2ms()** - Returns a `uint32_t` of the completed test of how many block reads from 1 to less than 2 milliseconds.
+
+**GPStarAudio.getSDTestFrom2To3ms()** - Returns a `uint32_t` of the completed test of how many block reads from 2 to less than 3 milliseconds.
+
+**GPStarAudio.getSDTestFrom3To5ms()** - Returns a `uint32_t` of the completed test of how many block reads from 3 to less than 5 milliseconds.
+
+**GPStarAudio.getSDTestOver5ms()** - Returns a `uint32_t` of the completed test of how many block reads from 5 milliseconds or higher.
+
+**GPStarAudio.getSDTestReadErrors()** - Returns a `uint32_t` of the completed test of how many block reads errors were detected.
+
+**GPStarAudio.resetSDTestResults()** - Resets and clears the current SD card test results.
+
+## Legacy Commands (deprecated)
 **GPStarAudio.resetTrackCounter(bool bReset)** - Identical to `GPStarAudio.resetTrackCounter()` above as the boolean parameter is ignored (always set to `true`). `Please call this without a parameter instead.`
 
 **GPStarAudio.trackCounterReset()** - Identical to `GPStarAudio.isTrackCounterReset()` above. This command was deprecated because it was too easily confused with `GPStarAudio.resetTrackCounter()`. `Please use GPStarAudio.isTrackCounterReset() instead.`
