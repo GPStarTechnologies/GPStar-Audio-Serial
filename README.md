@@ -1,9 +1,9 @@
 
-## <img src='images/gpstar_logo_v23.png' width=50 align="left"/> GPStar Audio - Serial
+## <img src='images/gpstar_logo.png' width=50 align="left"/> GPStar Audio - Serial
 
 This repository contains the serial communication control library for the [GPStar Audio](https://gpstartechnologies.com/products/gpstar-audio) and [GPStar Audio XL](https://gpstartechnologies.com/products/gpstar-audio-xl) series of audio boards from GPStar Technologies. They are compatible with Arduino and other microcontrollers and in the case of the XL version, sounds can be triggered from the bank of 20 available GPIO pins.
 
-[![](images/gpstar_audio.png)](https://gpstartechnologies.com/products/gpstar-audio)
+[![](images/gpstar_audio_v23.png)](https://gpstartechnologies.com/products/gpstar-audio)
 
 GPStar Audio and GPStar Audio XL are polyphonic audio players capable of playing up to 14 stereo WAV files at the same time, layering them, mixing and crossfading with independent track control of volume, pause, resume.
 
