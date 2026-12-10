@@ -97,6 +97,35 @@ Example code to demonstrate some of the GPStar Audio's features can be found in 
 
 **GPStarAudio.setTriggerBank(uint8_t bank)** - Provided for backwards compatibility with existing polyphonic audio boards, but has no effect on GPStar Audio (which does not support creation of audio banks).
 
+**GPStarAudio.setTrackVu(uint16_t trk, bool)** - Call this with true to have  GPStar Audio respond with the current amplitude value of the track. GPStar Audio will continue to stream over this data and requires calling update() to fetch the latest value out of the serial buffer. Setting to false will stop GPStar Audio from streaming this information back.
+
+**GPStarAudio.setVu()** - Calling this returns the last Vu value that was received by GPStar Audio.
+
+**GPStarAudio.requestTrackTitle(uint16_t trk)** - Calling this asks GPStar Audio to fetch the track title from the metadata of that track and return it back to you. You will want to call update() to get the data out of the serial buffer.
+
+### Retrieve a track title meta data.
+**GPStarAudio.trackTitleReceived()** - Find out if the track title was received.
+**GPStarAudio.getTrackTitleNumber()** - Get the track number of the title that was last received.
+**GPStarAudio.getTrackTitle()** - Get the track title that was last received.
+
+Call `requestTrackTitle(track)` once, then keep calling `update()` in your loop. When `trackTitleReceived()` is true, `getTrackTitle()` returns the latest title and
+`getTrackTitleNumber()` identifies the reply's track number.
+
+```cpp
+// Send once, for example when selecting track 12:
+gpstaraudio.requestTrackTitle(12);
+
+// In loop(), while waiting for that request:
+gpstaraudio.update();
+if (gpstaraudio.trackTitleReceived() && gpstaraudio.getTrackTitleNumber() == 12) {
+  const char* title = audio.getTrackTitle();
+  // Use or copy title here. An empty string means the title was unavailable.
+}
+```
+
+The GPStar Audio reads the RIFF `LIST/INFO/INAM` title tag.
+Embedded ID3 titles are not read. Titles are limited to 56 bytes and may be shortened.
+
 ## SD Card Testing
 Polyphonic audio playback puts high demands on micro SD cards. GPStar Audio has a built in SD card test which performs 1 million data reads on the sd card to test the performance. Generally maximum read times of 5ms or less is what you will want to expect from your SD card. Read times higher than this can expect audio glitching and other performance issues. When the test finishes, GPStar Audio will automatically send the test results back over the serial port. **(Refer to our example code on how to use).**
 
