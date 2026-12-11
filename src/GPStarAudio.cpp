@@ -30,6 +30,9 @@ void gpstarAudio::start(Stream& _port) {
 
 void gpstarAudio::flush(void) {
   resetParser();
+  gpTitleReceived = false;
+  gpTitleTrack = 0;
+  gpTitle[0] = '\0';
 
   for(uint8_t i = 0; i < GP_NUM_CHANNELS; i++) {
     gpChannelData[i] = 0xffff;
@@ -100,12 +103,13 @@ void gpstarAudio::parse(uint8_t d) {
         // Skip the extra check upon the GPStar hello check.
       }
 
-      if(d == GP_S1 || d == GP_S2 || d == GP_EM) {
+      // Title replies are length-framed and can contain marker bytes in their payload.
+      if ((gpCounterRx == 3 || gpRec[0] != GPRCV_TRACK_TITLE) &&
+          (d == GP_S1 || d == GP_S2 || d == GP_EM)) {
         resetParser();
-
         return;
       }
-      
+
       gpCounterRx++;
       
       return;
@@ -124,6 +128,20 @@ void gpstarAudio::handleMessage() {
     uint16_t track;
 
     switch(gpRec[0]) {
+        case GPRCV_TRACK_TITLE:
+          if (gpLengthRx >= 6 && gpLengthRx <= 6 + GP_TRACK_TITLE_MAX) {
+            const uint8_t length = gpLengthRx - 6;
+            gpTitleTrack = uint16_t(gpRec[1]) | (uint16_t(gpRec[2]) << 8);
+            memcpy(gpTitle, gpRec + 3, length);
+            gpTitle[length] = '\0';
+            gpTitleReceived = true;
+          }
+        break;
+
+        case GPRCV_TRACK_VU:
+          gpVu = gpRec[1];
+        break;
+
         case GPRCV_TRACK_REPORT_EX:
           track = (gpRec[2] << 8) | gpRec[1];
           currentTrack = track;
@@ -340,6 +358,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
           switch(cmd.code) {
             case GPCMD_TRACK_FADE:
             case GPCMD_TRACK_VOLUME:
+            case GPCMD_SET_TRACK_VU:
             case GPCMD_SAMPLERATE_OFFSET:
             case GPCMD_MASTER_VOLUME:
             case GPCMD_GET_TRACK_STATUS:
@@ -358,6 +377,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
           switch(cmd.code) {
             case GPCMD_TRACK_FADE:
             case GPCMD_TRACK_VOLUME:
+            case GPCMD_SET_TRACK_VU:
             case GPCMD_SAMPLERATE_OFFSET:
             case GPCMD_MASTER_VOLUME:
             case GPCMD_GET_TRACK_STATUS:
@@ -371,6 +391,10 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
             case GPCMD_TRACK_FADE:
             case GPCMD_TRACK_VOLUME:
               txbuf[i] = (uint8_t)cmd.trk2;
+            break;
+            
+            case GPCMD_SET_TRACK_VU:
+              txbuf[i] = cmd.lock;
             break;
           }
         break;
@@ -548,6 +572,22 @@ uint32_t gpstarAudio::getSDTestReadErrors(void) {
   return readErrors;
 }
 
+void gpstarAudio::requestTrackTitle(uint16_t track) {
+  gpTitleReceived = false;
+  gpTitleTrack = 0;
+  gpTitle[0] = '\0';
+  if (!GPStarSerial)
+    return;
+
+  const uint8_t packet[] = {GP_S1, GP_S2, 7, GPCMD_GET_TRACK_TITLE,
+                            uint8_t(track), uint8_t(track >> 8), GP_EM};
+  GPStarSerial->write(packet, sizeof(packet));
+}
+
+uint8_t gpstarAudio::getVu(void) {
+  return gpVu;
+}
+
 void gpstarAudio::trackPlaySolo(uint16_t trk) {
   CommandData cmd {};
   cmd.buf = 8;
@@ -704,6 +744,16 @@ void gpstarAudio::trackResume(uint16_t trk) {
   cmd.trk = trk;
   cmd.cmd = GPCMD_TRACK_CONTROL;
   cmd.code = GPTRACK_RESUME;
+
+  gpBuildCommand(cmd);
+}
+
+void gpstarAudio::setTrackVu(uint16_t trk, bool enable) {
+  CommandData cmd {};
+  cmd.buf = 9;
+  cmd.trk = trk;
+  cmd.code = GPCMD_SET_TRACK_VU;
+  cmd.lock = enable;
 
   gpBuildCommand(cmd);
 }

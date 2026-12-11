@@ -46,6 +46,8 @@
 #define GPCMD_TRACK_CONTROL_CACHE 27
 #define GPCMD_SD_TEST_START       28
 #define GPCMD_SD_TEST_STOP        29
+#define GPCMD_SET_TRACK_VU        30
+#define GPCMD_GET_TRACK_TITLE    32
 
 // ---- GPRCV ----
 #define GPTRACK_PLAY_SOLO         0
@@ -60,6 +62,7 @@
 #define GPTRACK_RAPID_DELAY       9
 
 // ---- GPRCV ----
+#define GPRCV_TRACK_VU            31
 #define GPRCV_VERSION_STRING      129
 #define GPRCV_SYSTEM_INFO         130
 #define GPRCV_STATUS              131
@@ -68,10 +71,12 @@
 #define GPRCV_GPSTAR_HELLO        134
 #define GPRCV_SD_TEST_PROGRESS    135
 #define GPRCV_SD_RESULTS          136
+#define GPRCV_TRACK_TITLE         137
+#define GP_TRACK_TITLE_MAX        56
 
 // ---- Misc ----
 #define GP_MSG_MAXLEN             64
-#define GP_NUM_CHANNELS           14
+#define GP_NUM_CHANNELS           25
 #define GP_VS_LEN                 21
 #define GPSTAR_HELLO_LEN          9
 
@@ -158,6 +163,7 @@ public:
   void gpstarLEDStatus(bool enable);
   void gpstarShortTrackOverload(bool enable);
   void gpstarTrackForce(bool enable);
+  void setTrackVu(uint16_t trk, bool enable);
   bool wasSysInfoRcvd(void);
   bool gpstarAudioHello(void);
 
@@ -177,6 +183,14 @@ public:
   uint32_t getSDTestReadErrors(void);
   uint32_t getUint32(uint8_t *buffer, uint8_t index);
 
+  uint8_t getVu(void);
+
+  // Call update() until trackTitleReceived() is true. An empty title means unavailable.
+  void requestTrackTitle(uint16_t track);
+  bool trackTitleReceived() const { return gpTitleReceived; }
+  uint16_t getTrackTitleNumber() const { return gpTitleTrack; }
+  const char* getTrackTitle() const { return gpTitle; }
+
 private:
   void gpBuildCommand(const CommandData& cmd);
   Stream* GPStarSerial;
@@ -185,6 +199,10 @@ private:
   uint8_t gpChannelCount=0;
   uint8_t gpCounterRx = 0;
   uint8_t gpLengthRx = 0;
+  uint8_t gpVu = 0;
+  bool gpTitleReceived = false;
+  uint16_t gpTitleTrack = 0;
+  char gpTitle[GP_TRACK_TITLE_MAX + 1] = {};
 
   uint16_t gpChannelData[GP_NUM_CHANNELS];
   uint16_t gpTrackCount = 0;

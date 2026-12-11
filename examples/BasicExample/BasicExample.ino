@@ -55,9 +55,7 @@ void setup() {
   // A quick delay to allow GPStar Audio to boot up.
   delay(1000);
 
-  #if GPSTAR_SD_CARD_TEST
-    Serial.begin(9600);
-  #endif
+  Serial.begin(9600);
 
   // Please note: GPStar Audio uses 57600 baudrate by default. You can configure this by adding the setting to the Micro SD Card ini configuration file. Please see the README.MD file for more information.
   altSerial.begin(57600); // When using AltSoftSerial.
@@ -202,4 +200,36 @@ void loop() {
       delay(5000);    
     }
   #endif
+}
+
+void exampleGetTrackVue() {
+  gpstar.update();
+
+  if(b_gpstar_audio_found == true) {    
+    // Play track 1 at 100% volume and set it to loop.
+    gpstar.trackGain(500, 0);
+    gpstar.trackPlayPoly(500);
+    gpstar.trackLoop(500, 1);
+    gpstar.setTrackVu(500, 1);
+
+    b_gpstar_audio_found = false;
+  }
+
+  Serial.print(gpstar.getVu());
+}
+
+void exampleGetTrackTitle() {
+  gpstar.update();
+
+  // Returns the meta data of the track title field of a wav file.
+  if(b_gpstar_audio_found == true) {  
+    gpstar.requestTrackTitle(500);
+
+    b_gpstar_audio_found = false;
+  }
+
+  if(gpstar.trackTitleReceived() && gpstar.getTrackTitleNumber() == 500) {
+    const char* title = gpstar.getTrackTitle();
+    Serial.println(title);
+  }
 }
