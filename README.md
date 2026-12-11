@@ -123,8 +123,7 @@ if (gpstaraudio.trackTitleReceived() && gpstaraudio.getTrackTitleNumber() == 12)
 }
 ```
 
-The GPStar Audio reads the RIFF `LIST/INFO/INAM` title tag.
-Embedded ID3 titles are not read. Titles are limited to 56 bytes and may be shortened.
+GPStar Audio reads a nonempty RIFF `LIST/INFO/INAM` title first, then falls back to an embedded ID3 tags. Titles are limited to 56 bytes and may be shortened.
 
 ## SD Card Testing
 Polyphonic audio playback puts high demands on micro SD cards. GPStar Audio has a built in SD card test which performs 1 million data reads on the sd card to test the performance. Generally maximum read times of 5ms or less is what you will want to expect from your SD card. Read times higher than this can expect audio glitching and other performance issues. When the test finishes, GPStar Audio will automatically send the test results back over the serial port. **(Refer to our example code on how to use).**
@@ -296,7 +295,7 @@ Please note that MicroSD cards larger than 32GB often come formatted in exFAT. P
 
 The currently supported WAV file format is 16 bit at 44.1kHz stereo. Other audio formats can be easily converted with any audio editor or free ones. All WAV files must be loaded onto the root of the MicroSD card and named appropriately with a prefixed number sequence of `###_filename.wav`. For example, `001_sound1.wav, 002_sound2.wav, 4000_sound3.wav`. The most and only important thing to remember in the naming is the `###_` prefix for all tracks. 
 
-You must also **remove** any metadata that may be present in the WAV files. This can be done in many free audio editors such as Audacity.
+Current firmware skips properly formed WAV metadata chunks during playback. If you use older firmware that has trouble playing tagged WAVs, remove the tags in an audio editor such as Audacity.
 
 **It is highly recommended to use high quality and fast MicroSD cards, otherwise audio playback can be slow or delayed. We recommend cards as fast or faster than Sandisk Extreme A1/A2 U3 V30.**
 
