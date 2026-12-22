@@ -1,6 +1,6 @@
 {
     "name": "GPStar Audio Serial",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "description": "A serial communication control library for the GPStar Audio, GPStar Audio II and GPStar Audio XL series of audio boards from GPStar Technologies.",
     "keywords": "audio, serial, music, wav",
     "authors":

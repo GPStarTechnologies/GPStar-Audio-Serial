@@ -103,6 +103,8 @@ Example code to demonstrate some of the GPStar Audio's features can be found in 
 
 **GPStarAudio.setVu()** - Calling this returns the last Vu value that was received by GPStar Audio.
 
+**GPStarAudio.gpstarSetWiFiEnabled(bool enable)** - For GPStar Audio II, you can turn off or turn on the WiFi.
+
 **GPStarAudio.requestTrackTitle(uint16_t trk)** - Calling this asks GPStar Audio to fetch the track title from the metadata of that track and return it back to you. You will want to call update() to get the data out of the serial buffer.
 
 ### Retrieve a track title meta data.
