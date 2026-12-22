@@ -367,6 +367,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
 
             case GPCMD_SET_TRIGGER_BANK:
             case GPCMD_SET_REPORTING:
+            case GPCMD_SET_WIFI_ENABLED:
             case GPCMD_AMP_POWER:
               txbuf[i] = cmd.lock;
             break;
@@ -863,6 +864,14 @@ void gpstarAudio::gpstarLEDStatus(bool enable) {
   cmd.buf = 5;
   cmd.code = enable ? GPCMD_LED_ON : GPCMD_LED_OFF;
 
+  gpBuildCommand(cmd);
+}
+
+void gpstarAudio::gpstarSetWiFiEnabled(bool enable) {
+  CommandData cmd {};
+  cmd.buf = 6;
+  cmd.code = GPCMD_SET_WIFI_ENABLED;
+  cmd.lock = enable;
   gpBuildCommand(cmd);
 }
 
