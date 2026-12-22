@@ -47,7 +47,8 @@
 #define GPCMD_SD_TEST_START       28
 #define GPCMD_SD_TEST_STOP        29
 #define GPCMD_SET_TRACK_VU        30
-#define GPCMD_GET_TRACK_TITLE    32
+#define GPCMD_GET_TRACK_TITLE     32
+#define GPCMD_RESET_WIFI_PASSWORD 33
 
 // ---- GPRCV ----
 #define GPTRACK_PLAY_SOLO         0
@@ -161,6 +162,7 @@ public:
   void requestSystemInfo(void);
   void hello(void);
   void gpstarLEDStatus(bool enable);
+  void gpstarResetWiFiPassword(void);  // GPStar Audio II
   void gpstarShortTrackOverload(bool enable);
   void gpstarTrackForce(bool enable);
   void setTrackVu(uint16_t trk, bool enable);

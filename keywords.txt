@@ -51,6 +51,7 @@ requestVersionString	KEYWORD2
 requestSystemInfo	KEYWORD2
 hello	KEYWORD2
 gpstarLEDStatus	KEYWORD2
+gpstarResetWiFiPassword	KEYWORD2
 gpstarShortTrackOverload	KEYWORD2
 gpstarTrackForce	KEYWORD2
 wasSysInfoRcvd	KEYWORD2
