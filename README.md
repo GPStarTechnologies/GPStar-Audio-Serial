@@ -1,13 +1,15 @@
 
 ## <img src='images/gpstar_logo.png' width=50 align="left"/> GPStar Audio - Serial
 
-This repository contains the serial communication control library for the [GPStar Audio](https://gpstartechnologies.com/products/gpstar-audio) and [GPStar Audio XL](https://gpstartechnologies.com/products/gpstar-audio-xl) series of audio boards from GPStar Technologies. They are compatible with Arduino and other microcontrollers and in the case of the XL version, sounds can be triggered from the bank of 20 available GPIO pins.
+This repository contains the serial communication control library for the [GPStar Audio](https://gpstartechnologies.com/products/gpstar-audio), [GPStar Audio XL](https://gpstartechnologies.com/products/gpstar-audio-xl) and [GPStar Audio II](https://gpstartechnologies.com/products/gpstar-audio-ii) series of audio boards from GPStar Technologies. They are compatible with Arduino and other microcontrollers and in the case of the XL version, sounds can be triggered from the bank of 20 available GPIO pins. GPStar Audio II inputs such as serial communication is only compatible with 3.3V devices and not 5V tolerant.
 
 [![](images/gpstar_audio_v23.png)](https://gpstartechnologies.com/products/gpstar-audio)
 
-GPStar Audio and GPStar Audio XL are polyphonic audio players capable of playing up to 14 stereo WAV files at the same time, layering them, mixing and crossfading with independent track control of volume, pause, resume.
+GPStar Audio, GPStar Audio XL are polyphonic audio players capable of playing up to 14 stereo WAV files at the same time, and in the case of, layering them, mixing and crossfading with independent track control of volume, pause, resume. 
 
-It has a 3.5mm stereo auxilliary jack, and its onboard stereo amplifier is capable of driving 2 speakers (2.5W @ 4Ω or 1.25W @ 8Ω per channel) from the onboard amplifier. Powered with 5V to the 5V and GND pins it can be controlled over a serial interface with an Arduino or any other microcontroller. It can be used for a variety of projects such as toys, musical instruments, props or any other embedded projects.
+GPStar Audio II brings 90 channels of stereo polyphonic audio playback and WiFi connectivity.
+
+They have a 3.5mm stereo auxilliary jack, and its onboard stereo amplifier is capable of driving 2 speakers (2.5W @ 4Ω or 1.25W @ 8Ω per channel) from the onboard amplifier. Powered with 5V to the 5V and GND pins it can be controlled over a serial interface with an Arduino or any other microcontroller. It can be used for a variety of projects such as toys, musical instruments, props or any other embedded projects.
 
 Example code to demonstrate some of the GPStar Audio's features can be found in the examples folder.
 
