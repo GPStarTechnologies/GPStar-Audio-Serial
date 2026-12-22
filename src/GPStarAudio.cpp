@@ -866,6 +866,14 @@ void gpstarAudio::gpstarLEDStatus(bool enable) {
   gpBuildCommand(cmd);
 }
 
+void gpstarAudio::gpstarResetWiFiPassword(void) {
+  CommandData cmd {};
+  cmd.buf = 5;
+  cmd.code = GPCMD_RESET_WIFI_PASSWORD;
+
+  gpBuildCommand(cmd);
+}
+
 // Turn on track short overload or turn it off.
 void gpstarAudio::gpstarShortTrackOverload(bool enable) {
   CommandData cmd {};
