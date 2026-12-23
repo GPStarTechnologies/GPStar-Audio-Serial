@@ -7,9 +7,9 @@ This repository contains the serial communication control library for the [GPSta
 
 GPStar Audio, GPStar Audio XL are polyphonic audio players capable of playing up to 14 stereo WAV files at the same time, and in the case of, layering them, mixing and crossfading with independent track control of volume, pause, resume. 
 
-GPStar Audio II brings 90 channels of stereo polyphonic audio playback and WiFi connectivity.
+GPStar Audio II brings 90 channels of stereo polyphonic audio playback and WiFi connectivity. To save RAM this library defaults to 14 channels. To enable full 90-channel support, please define `GPSTAR_AUDIO2_SUPPORT` before including `GPStarAudio.h` in your program.
 
-They have a 3.5mm stereo auxilliary jack, and its onboard stereo amplifier is capable of driving 2 speakers (2.5W @ 4Ω or 1.25W @ 8Ω per channel) from the onboard amplifier. Powered with 5V to the 5V and GND pins it can be controlled over a serial interface with an Arduino or any other microcontroller. It can be used for a variety of projects such as toys, musical instruments, props or any other embedded projects.
+All boards have a 3.5mm stereo auxilliary jack, and their onboard stereo amplifier is capable of driving 2 speakers (2.5W @ 4Ω or 1.25W @ 8Ω per channel). Powered with 5V to the 5V and GND pins it can be controlled over a serial interface with an Arduino or any other microcontroller. It can be used for a variety of projects such as toys, musical instruments, props or any other embedded projects.
 
 Example code to demonstrate some of the GPStar Audio's features can be found in the examples folder.
 
