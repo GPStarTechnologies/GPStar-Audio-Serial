@@ -78,7 +78,11 @@
 
 // ---- Misc ----
 #define GP_MSG_MAXLEN             64
-#define GP_NUM_CHANNELS           25
+#ifdef GPSTAR_AUDIO2_SUPPORT
+#define GP_NUM_CHANNELS           90
+#else
+#define GP_NUM_CHANNELS           14
+#endif
 #define GP_VS_LEN                 21
 #define GPSTAR_HELLO_LEN          9
 
