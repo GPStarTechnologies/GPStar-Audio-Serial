@@ -40,6 +40,11 @@
 AltSoftSerial altSerial;
 #include <HardwareSerial.h> // When using hardware serial.
 
+/* 
+  GPStar Audio II brings 90 channels of stereo polyphonic audio playback and WiFi connectivity. To save RAM this library defaults to 14 channels. 
+   To enable full 90-channel support, please define GPSTAR_AUDIO2_SUPPORT before including GPStarAudio.h in your program.
+*/
+//#define GPSTAR_AUDIO2_SUPPORT
 #include <GPStarAudio.h>
 gpstarAudio gpstar;
 

@@ -751,7 +751,7 @@ void gpstarAudio::trackResume(uint16_t trk) {
 
 void gpstarAudio::setTrackVu(uint16_t trk, bool enable) {
   CommandData cmd {};
-  cmd.buf = 9;
+  cmd.buf = 8;
   cmd.trk = trk;
   cmd.code = GPCMD_SET_TRACK_VU;
   cmd.lock = enable;
