@@ -129,8 +129,23 @@ if (gpstaraudio.trackTitleReceived() && gpstaraudio.getTrackTitleNumber() == 12)
 
 GPStar Audio reads a nonempty RIFF `LIST/INFO/INAM` title first, then falls back to an embedded ID3 tags. Titles are limited to 56 bytes and may be shortened.
 
-## GPStar Audio II Audio Format
+## GPStar Audio II Varispeed (experimental)
+Requires GPStar Audio II. Varispeed changes the playback speed of the specified track. This can be applied before, after or during playback. All active copies of the track receive the change, including paused and queued tracks. GPStar Audio II remembers the speed by track number, including after a track is stopped or paused. Send 100 to restore normal speed.
 
+Please note that his is a intensive operation and applying varispeed changes above or below normal playback speed to too many tracks at once can affect overall performance. 
+
+```cpp
+// Set track 500 to 75.5%
+gpstaraudio.trackVarispeed(500, 75.5f);
+
+// Track 500 will start but it will be at 75.5%
+gpstaraudio.trackPlayPoly(500);
+
+// Later, restore track 500 to normal speed
+gpstaraudio.trackVarispeed(500, 100);
+```
+
+## GPStar Audio II Audio Format
 GPStar Audio II has the ability to switch between 16-bit 44.1 kHz CD quality audio or 32-bit 48 kHz studio master quality audio playback. 16-bit 44.1 kHz is the default playback format. You can change which playback mode with the following serial commands:
 
 ```cpp
@@ -148,7 +163,6 @@ uint8_t mode = gpstaraudio.getAudioFormat();
 Please note that at 16-bit 44.1 kHz CD quality audio you can have up to 90 channels or audio playback. At 32-bit 48 kHz studio master quality you are limited up to 40 channels.
 
 ## GPStar Audio II Wi-Fi password reset
-
 On GPStar Audio II you can reset the WiFi password if you forgot it. There are two different ways you can do this. The first way is hold the TEST button down upon bootup of the device. The LED indicator will blink 5 times at 1 second intervals, then resume blinking normally.
 
 The second way is over serial with the command: **GPStarAudio.gpstarResetWiFiPassword()**

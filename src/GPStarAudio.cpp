@@ -371,6 +371,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
         case 4:
           switch(cmd.code) {
             case GPCMD_TRACK_FADE:
+            case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
             case GPCMD_SET_TRACK_VU:
             case GPCMD_SAMPLERATE_OFFSET:
@@ -392,6 +393,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
         case 5:
           switch(cmd.code) {
             case GPCMD_TRACK_FADE:
+            case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
             case GPCMD_SET_TRACK_VU:
             case GPCMD_SAMPLERATE_OFFSET:
@@ -405,6 +407,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
         case 6:
           switch(cmd.code) {
             case GPCMD_TRACK_FADE:
+            case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
               txbuf[i] = (uint8_t)cmd.trk2;
             break;
@@ -418,6 +421,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
         case 7:
           switch(cmd.code) {
             case GPCMD_TRACK_FADE:
+            case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
               txbuf[i] = (uint8_t)(cmd.trk2 >> 8);
             break;
@@ -831,6 +835,22 @@ void gpstarAudio::resumeAllInSync(void) {
   cmd.code = GPCMD_SAMPLERATE_OFFSET;
 
   gpBuildCommand(cmd);
+}
+
+bool gpstarAudio::trackVarispeed(uint16_t trk, float percent) {
+  if(!(percent >= 50.0f && percent <= 200.0f)) {
+    return false;
+  }
+
+  CommandData cmd {};
+  cmd.buf = 9;
+  cmd.trk = trk;
+  cmd.code = GPCMD_TRACK_VARISPEED;
+  cmd.trk2 = static_cast<uint16_t>(percent * 10.0f + 0.5f);
+  
+  gpBuildCommand(cmd);
+  
+  return true;
 }
 
 void gpstarAudio::trackGain(uint16_t trk, int16_t gain) {
