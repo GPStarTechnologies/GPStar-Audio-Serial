@@ -53,6 +53,7 @@
 #define GPCMD_SET_AUDIO_FORMAT    35
 #define GPCMD_GET_AUDIO_FORMAT    36
 #define GPCMD_TRACK_VARISPEED     37
+#define GPCMD_TRACK_VARISPEED_RAMP 38
 
 // ---- GPStar Audio II Audio Format ----
 #define GPSTAR_AUDIO_16BIT_44100  0
@@ -167,6 +168,7 @@ public:
   void trackResume(uint16_t trk);
   void trackLoop(uint16_t trk, bool enable);
   bool trackVarispeed(uint16_t trk, float percent); // GPStar Audio II
+  void trackVarispeedRamp(uint16_t trk, float percent, uint32_t durationMs); // GPStar Audio II
   void trackGain(uint16_t trk, int16_t gain);
   void trackFade(uint16_t trk, int16_t gain, uint16_t time, bool stopFlag = false);
   void samplerateOffset(int16_t offset);

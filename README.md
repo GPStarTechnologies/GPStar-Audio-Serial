@@ -145,6 +145,19 @@ gpstaraudio.trackPlayPoly(500);
 gpstaraudio.trackVarispeed(500, 100);
 ```
 
+You can also ramp the Varispeed by giving the track number, the speed in which you want it to ramp to, and how long the ramp takes in milliseconds to reach the final speed. A regular `trackVarispeed()` cancels the ramp.
+
+```cpp
+// Set track 500 to 75.5%
+gpstaraudio.trackVarispeed(500, 75.5f);
+
+// Track 500 starts playing, which will be at 75% speed.
+gpstaraudio.trackPlayPoly(500);
+
+// Track 500 reach 105% speed over three seconds.
+gpstaraudio.trackVarispeedRamp(500, 105.0f, 3000); 
+```
+
 ## GPStar Audio II Audio Format
 GPStar Audio II has the ability to switch between 16-bit 44.1 kHz CD quality audio or 32-bit 48 kHz studio master quality audio playback. 16-bit 44.1 kHz is the default playback format. You can change which playback mode with the following serial commands:
 

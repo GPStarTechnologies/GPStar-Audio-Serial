@@ -370,6 +370,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
 
         case 4:
           switch(cmd.code) {
+            case GPCMD_TRACK_VARISPEED_RAMP:
             case GPCMD_TRACK_FADE:
             case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
@@ -392,6 +393,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
 
         case 5:
           switch(cmd.code) {
+            case GPCMD_TRACK_VARISPEED_RAMP:
             case GPCMD_TRACK_FADE:
             case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
@@ -406,6 +408,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
         
         case 6:
           switch(cmd.code) {
+            case GPCMD_TRACK_VARISPEED_RAMP:
             case GPCMD_TRACK_FADE:
             case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
@@ -420,6 +423,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
 
         case 7:
           switch(cmd.code) {
+            case GPCMD_TRACK_VARISPEED_RAMP:
             case GPCMD_TRACK_FADE:
             case GPCMD_TRACK_VARISPEED:
             case GPCMD_TRACK_VOLUME:
@@ -430,6 +434,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
 
         case 8:
           switch(cmd.code) {
+            case GPCMD_TRACK_VARISPEED_RAMP:
             case GPCMD_TRACK_FADE:
               txbuf[i] = (uint8_t)cmd.trk1_start_time;
             break;
@@ -438,6 +443,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
 
         case 9:
           switch(cmd.code) {
+            case GPCMD_TRACK_VARISPEED_RAMP:
             case GPCMD_TRACK_FADE:
               txbuf[i] = (uint8_t)(cmd.trk1_start_time >> 8);
             break;
@@ -851,6 +857,17 @@ bool gpstarAudio::trackVarispeed(uint16_t trk, float percent) {
   gpBuildCommand(cmd);
   
   return true;
+}
+
+void gpstarAudio::trackVarispeedRamp(uint16_t trk, float percent, uint32_t durationMs) {
+  CommandData cmd {};
+  cmd.buf = 11;
+  cmd.trk = trk;
+  cmd.code = GPCMD_TRACK_VARISPEED_RAMP;
+  cmd.trk2 = static_cast<uint16_t>(percent * 10.0f + 0.5f);
+  cmd.trk1_start_time = static_cast<uint16_t>(durationMs);
+ 
+  gpBuildCommand(cmd); 
 }
 
 void gpstarAudio::trackGain(uint16_t trk, int16_t gain) {
