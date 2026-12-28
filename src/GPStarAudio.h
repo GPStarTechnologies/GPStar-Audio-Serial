@@ -50,6 +50,18 @@
 #define GPCMD_GET_TRACK_TITLE     32
 #define GPCMD_RESET_WIFI_PASSWORD 33
 #define GPCMD_SET_WIFI_ENABLED    34
+#define GPCMD_SET_AUDIO_FORMAT    35
+#define GPCMD_GET_AUDIO_FORMAT    36
+
+// ---- GPStar Audio II Audio Format ----
+#define GPSTAR_AUDIO_16BIT_44100  0
+#define GPSTAR_AUDIO_32BIT_48000  1
+#define GPSTAR_AUDIO_UNKNOWN      255
+#define GPSTAR_FORMAT_OK          0
+#define GPSTAR_FORMAT_INVALID     1
+#define GPSTAR_FORMAT_BUSY        2
+#define GPSTAR_FORMAT_FAILED      3
+#define GPSTAR_FORMAT_UNAVAILABLE 4
 
 // ---- GPRCV ----
 #define GPTRACK_PLAY_SOLO         0
@@ -74,6 +86,7 @@
 #define GPRCV_SD_TEST_PROGRESS    135
 #define GPRCV_SD_RESULTS          136
 #define GPRCV_TRACK_TITLE         137
+#define GPRCV_AUDIO_FORMAT        138
 #define GP_TRACK_TITLE_MAX        56
 
 // ---- Misc ----
@@ -167,6 +180,9 @@ public:
   void requestSystemInfo(void);
   void hello(void);
   void gpstarLEDStatus(bool enable);
+  bool gpstarSetAudioFormat(uint8_t mode); // GPStar Audio II
+  void gpstarRequestAudioFormat(); // GPStar Audio II
+  uint8_t getAudioFormat() const { return gpFormat; } // GPStar Audio II
   void gpstarSetWiFiEnabled(bool enable);  // GPStar Audio II
   void gpstarResetWiFiPassword(void);  // GPStar Audio II
   void gpstarShortTrackOverload(bool enable);
@@ -208,6 +224,8 @@ private:
   uint8_t gpCounterRx = 0;
   uint8_t gpLengthRx = 0;
   uint8_t gpVu = 0;
+  uint8_t gpFormatCommand = 0;
+  uint8_t gpFormat = GPSTAR_AUDIO_UNKNOWN;
   bool gpTitleReceived = false;
   uint16_t gpTitleTrack = 0;
   char gpTitle[GP_TRACK_TITLE_MAX + 1] = {};

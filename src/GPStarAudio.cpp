@@ -30,6 +30,8 @@ void gpstarAudio::start(Stream& _port) {
 
 void gpstarAudio::flush(void) {
   resetParser();
+  gpFormatCommand = 0;
+  gpFormat = GPSTAR_AUDIO_UNKNOWN;
   gpTitleReceived = false;
   gpTitleTrack = 0;
   gpTitle[0] = '\0';
@@ -128,10 +130,22 @@ void gpstarAudio::handleMessage() {
     uint16_t track;
 
     switch(gpRec[0]) {
+        case GPRCV_AUDIO_FORMAT:
+          // gpLengthRx excludes the final 0x55.
+          if (gpLengthRx == 7 && gpFormatCommand && gpRec[1] == gpFormatCommand && gpRec[2] <= GPSTAR_FORMAT_UNAVAILABLE && (gpRec[3] <= 1 || (gpRec[3] == GPSTAR_AUDIO_UNKNOWN && gpRec[2] != 0))) {
+            gpFormat = gpRec[3];
+            
+            gpChannelCount = gpFormat == 0 ? 90 : gpFormat == 1 ? 40 : 0;
+            gpFormatCommand = 0;
+          }
+        break;
+
         case GPRCV_TRACK_TITLE:
-          if (gpLengthRx >= 6 && gpLengthRx <= 6 + GP_TRACK_TITLE_MAX) {
+          if(gpLengthRx >= 6 && gpLengthRx <= 6 + GP_TRACK_TITLE_MAX) {
             const uint8_t length = gpLengthRx - 6;
+            
             gpTitleTrack = uint16_t(gpRec[1]) | (uint16_t(gpRec[2]) << 8);
+            
             memcpy(gpTitle, gpRec + 3, length);
             gpTitle[length] = '\0';
             gpTitleReceived = true;
@@ -367,6 +381,7 @@ void gpstarAudio::gpBuildCommand(const CommandData& cmd) {
 
             case GPCMD_SET_TRIGGER_BANK:
             case GPCMD_SET_REPORTING:
+            case GPCMD_SET_AUDIO_FORMAT:
             case GPCMD_SET_WIFI_ENABLED:
             case GPCMD_AMP_POWER:
               txbuf[i] = cmd.lock;
@@ -867,11 +882,40 @@ void gpstarAudio::gpstarLEDStatus(bool enable) {
   gpBuildCommand(cmd);
 }
 
+bool gpstarAudio::gpstarSetAudioFormat(uint8_t mode) {  
+  if(mode > 1) { 
+    return false;
+  }
+
+  gpFormat = GPSTAR_AUDIO_UNKNOWN;
+  gpFormatCommand = 0;
+  
+  CommandData cmd {};
+  cmd.buf = 6;
+  cmd.code = gpFormatCommand = GPCMD_SET_AUDIO_FORMAT;
+  cmd.lock = mode != 0;
+
+  gpBuildCommand(cmd);
+  
+  return true;
+}
+
+void gpstarAudio::gpstarRequestAudioFormat() {
+  gpFormat = GPSTAR_AUDIO_UNKNOWN;
+
+  CommandData cmd {};
+  cmd.buf = 5;
+  cmd.code = gpFormatCommand = GPCMD_GET_AUDIO_FORMAT;
+
+  gpBuildCommand(cmd);
+}
+
 void gpstarAudio::gpstarSetWiFiEnabled(bool enable) {
   CommandData cmd {};
   cmd.buf = 6;
   cmd.code = GPCMD_SET_WIFI_ENABLED;
   cmd.lock = enable;
+
   gpBuildCommand(cmd);
 }
 

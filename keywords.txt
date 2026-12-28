@@ -51,6 +51,9 @@ requestVersionString	KEYWORD2
 requestSystemInfo	KEYWORD2
 hello	KEYWORD2
 gpstarLEDStatus	KEYWORD2
+gpstarSetAudioFormat	KEYWORD2
+gpstarRequestAudioFormat	KEYWORD2
+getAudioFormat	KEYWORD2
 gpstarSetWiFiEnabled	KEYWORD2
 gpstarResetWiFiPassword	KEYWORD2
 gpstarShortTrackOverload	KEYWORD2
