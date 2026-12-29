@@ -129,8 +129,53 @@ if (gpstaraudio.trackTitleReceived() && gpstaraudio.getTrackTitleNumber() == 12)
 
 GPStar Audio reads a nonempty RIFF `LIST/INFO/INAM` title first, then falls back to an embedded ID3 tags. Titles are limited to 56 bytes and may be shortened.
 
-## GPStar Audio II Wi-Fi password reset
+## GPStar Audio II Varispeed (experimental)
+Requires GPStar Audio II. Varispeed changes the playback speed of the specified track. This can be applied before, after or during playback. All active copies of the track receive the change, including paused and queued tracks. GPStar Audio II remembers the speed by track number, including after a track is stopped or paused. Send 100 to restore normal speed.
 
+Please note that his is a intensive operation and applying varispeed changes above or below normal playback speed to too many tracks at once can affect overall performance. 
+
+```cpp
+// Set track 500 to 75.5%
+gpstaraudio.trackVarispeed(500, 75.5f);
+
+// Track 500 will start but it will be at 75.5%
+gpstaraudio.trackPlayPoly(500);
+
+// Later, restore track 500 to normal speed
+gpstaraudio.trackVarispeed(500, 100);
+```
+
+You can also ramp the Varispeed by giving the track number, the speed in which you want it to ramp to, and how long the ramp takes in milliseconds to reach the final speed. A regular `trackVarispeed()` cancels the ramp.
+
+```cpp
+// Set track 500 to 75.5%
+gpstaraudio.trackVarispeed(500, 75.5f);
+
+// Track 500 starts playing, which will be at 75% speed.
+gpstaraudio.trackPlayPoly(500);
+
+// Track 500 reach 105% speed over three seconds.
+gpstaraudio.trackVarispeedRamp(500, 105.0f, 3000); 
+```
+
+## GPStar Audio II Audio Format
+GPStar Audio II has the ability to switch between 16-bit 44.1 kHz CD quality audio or 32-bit 48 kHz studio master quality audio playback. 16-bit 44.1 kHz is the default playback format. You can change which playback mode with the following serial commands:
+
+```cpp
+gpstaraudio.gpstarSetAudioFormat(GPSTAR_AUDIO_16BIT_44100);
+gpstaraudio.gpstarSetAudioFormat(GPSTAR_AUDIO_32BIT_48000);
+```
+
+You can check which audio playback format GPStar Audio II is currently using with:
+
+```cpp
+gpstaraudio.update();
+uint8_t mode = gpstaraudio.getAudioFormat();
+```
+
+Please note that at 16-bit 44.1 kHz CD quality audio you can have up to 90 channels or audio playback. At 32-bit 48 kHz studio master quality you are limited up to 40 channels.
+
+## GPStar Audio II Wi-Fi password reset
 On GPStar Audio II you can reset the WiFi password if you forgot it. There are two different ways you can do this. The first way is hold the TEST button down upon bootup of the device. The LED indicator will blink 5 times at 1 second intervals, then resume blinking normally.
 
 The second way is over serial with the command: **GPStarAudio.gpstarResetWiFiPassword()**
@@ -142,7 +187,7 @@ gpstaraudio.gpstarResetWiFiPassword();
 Please note that password resets are temporarly changed to the default password of `gpstaraudio` and connected clients may need to reconnect. Any old password saved in memory will not be overwritten. This is intended to give you temporary access so you can change the password manually.
 
 ## SD Card Testing
-Polyphonic audio playback puts high demands on micro SD cards. GPStar Audio has a built in SD card test which performs 1 million data reads on the sd card to test the performance. Generally maximum read times of 5ms or less is what you will want to expect from your SD card. Read times higher than this can expect audio glitching and other performance issues. When the test finishes, GPStar Audio will automatically send the test results back over the serial port. **(Refer to our example code on how to use).**
+Polyphonic audio playback puts high demands on micro SD cards. GPStar Audio has a built in SD card test which performs data reads on the sd card to test the performance. Generally maximum read times of 5ms or less is what you will want to expect from your SD card. Read times higher than this can expect audio glitching and other performance issues. When the test finishes, GPStar Audio will automatically send the test results back over the serial port. **(Refer to our example code on how to use).**
 
 **Attention: Tests can take upwards of 30 minutes to perform.**
 
